@@ -5,79 +5,97 @@
 ========================================= */
 
 window.STUDENT_POSTS = [
-    {
-        id: "01",
-        title: "학교 축제 활동 사진",
-        date: "2026.10.01",
-        author: "학생생활부",
-        images: ["image/student1.jpg"],
-        body: "학교 축제 현장의 모습을 소개합니다.\n학생들이 함께 만든 즐거운 추억을 사진으로 만나 보세요.",
-        comments: [
-            {
-                name: "30220 정이안",
-                date: "2026.10.02",
-                text: "이날 진짜 재밌었어요 ㅋㅋㅋ",
-                likes: 12,
-                reply: {
-                    name: "30208 노유나",
-                    date: "2026.10.02",
-                    text: "내년에도 또 하자!!",
-                    likes: 5
-                }
-            },
-            {
-                name: "30311 김숭이",
-                date: "2026.10.03",
-                text: "사진 너무 잘 나왔다!",
-                likes: 7
-            }
-        ]
-    },
-
-    {
-        id: "02",
-        title: "체육대회 현장 스케치",
-        date: "2026.09.22",
-        author: "학생생활부",
-        images: ["image/student2.jpg"],
-        body: "운동장에서 함께 뛰고 응원했던 체육대회 현장입니다.",
-        comments: [
-            {
-                name: "30220 정이안",
-                date: "2026.09.23",
-                text: "우리 반 응원 최고였음",
-                likes: 9
-            }
-        ]
-    },
 
     {
         id: "03",
-        title: "동아리 발표회",
-        date: "2026.09.15",
-        author: "학생생활부",
-        images: ["image/student3.jpg"],
-        body: "각 동아리에서 준비한 발표회 현장을 공개합니다.",
+        title: "학칙을 잘 지킵시다.",
+        date: "2026.06.15",
+        author: "302 담임",
+        images: ["image/rule (1).jpg",
+            "image/rule (2).jpg",
+            "image/rule (3).jpg"
+        ],
+        body: "점심 별로라고 담 넘지 말자",
         comments: []
     },
 
     {
         id: "04",
-        title: "학교 전경",
-        date: "2026.09.07",
+        title: "여름이다~",
+        date: "2026.06.12",
         author: "학생생활부",
-        images: ["image/student4.jpg"],
-        body: "숭이고등학교의 교정과 일상을 담았습니다.",
+        images: [
+            "image/summer (1).jpg",
+            "image/summer (2).jpg",
+            "image/summer (3).jpg",
+            "image/summer (4).jpg",
+            "image/summer (5).jpg",
+            "image/summer (6).jpg",
+            "image/summer (7).jpg",
+            "image/summer (8).jpg",
+            "image/summer (9).jpg",
+            "image/summer (10).jpg",
+            "image/summer (11).jpg",
+            "image/summer (12).jpg",
+            "image/summer (13).jpg",
+            "image/summer (14).jpg",
+            "image/summer (15).jpg",
+            "image/summer (16).jpg",
+            "image/summer (17).jpg",
+            "image/summer (18).jpg",
+            "image/summer (19).jpg",
+            "image/summer (20).jpg",
+            "image/summer (21).jpg",
+            "image/summer (22).jpg"
+        ],
+        body: "더워...",
         comments: []
     },
 
     {
-        id: "ㅇ",
-        title: "ㅇ",
-        date: "2026.04.17",
-        author: "학생생활부",
-        images: ["image/student5.jpg"],
-        body: "학교에서 열린 행사 현장 사진입니다.",
+        id: "snack",
+        title: "매점 털었다!!",
+        date: "2026.06.01",
+        author: "30208 노유나",
+        images: [
+            "image/lunchtime (1).jpg",
+            "image/lunchtime (2).jpg",
+            "image/lunchtime (3).jpg",
+            "image/lunchtime (4).jpg"
+
+        ],
+        body: "1반이랑 피구 대항전 했는데 1반 가뿐하게 이겼다. ㅋㅋㅋㅋㅋ 나이스 \n 1반 김하츄 눈물 흘리며 결제하는 거 잘 봤다~",
+        comments: [
+            {
+                name: "30108 김하츄",
+                date: "2026-06-01",
+                text: "매점에서 5만원 넘게 쓸 수가 있는 거임?",
+                likes: 18,
+                reply: {
+                    name: "30228 카르멘",
+                    date: "2026-06-01",
+                    text: "좋아요 말고 슬퍼요 버튼이 필요한데...?",
+                    likes: 7
+                }
+            }
+        ]
+    },
+
+      {
+        id: "school",
+        title: "예절학교를 다녀왔습니다.",
+        date: "2026.05.20",
+        author: "30208 노유나",
+        images: [
+            "image/school (1).jpg",
+            "image/school (2).jpg",
+            "image/school (3).jpg",
+            "image/school (4).jpg",
+            "image/school (5).jpg"
+   
+
+        ],
+        body: "너무 완벽해서 배울 게 없었다~",
         comments: []
     },
 
@@ -116,19 +134,55 @@ window.STUDENT_POSTS = [
             {
                 name: "30217 정이안",
                 date: "2026-04-17",
-                text: "쌤 간식 감사합니다!!!",
+                
                 likes: 18,
 
                 images: ["image/picture (4).jpg",],
+                text: "쌤 간식 감사합니다!!!",
+
                 reply: {
                     name: "30208 노유나",
                     date: "2026-04-17",
-                    text: "진짜 학교 앞 붕어빵 꼭 가야함...",
+                    text: "붕빵여신들",
                     likes: 7
                 }
             },
         ]
 
+    },
+
+    {
+        id: "winter",
+        title: "동복 졸업사진 촬영",
+        date: "2026.03.18",
+        author: "30208 노유나",
+        thumbnail: "image/winter (6).jpg",
+
+        images: [
+            "image/winter (6).jpg",
+            "image/winter (1).jpg",
+            "image/winter (2).jpg",
+            "image/winter (3).jpg",
+            "image/winter (4).jpg",
+            "image/winter (5).jpg",
+    
+            "image/winter (7).jpg",
+            "image/winter (8).jpg",
+            "image/winter (9).jpg",
+            "image/winter (10).jpg",
+            "image/winter (11).jpg",
+            "image/winter (12).jpg",
+            "image/winter (13).jpg",
+            "image/winter (14).jpg",
+            "image/winter (15).jpg",
+            "image/winter (16).jpg",
+            "image/winter (17).jpg",
+            "image/winter (18).jpg",
+
+        ],
+
+        body: "...",
+        comments: []
     },
 
 
@@ -155,9 +209,9 @@ window.STUDENT_POSTS = [
                 text: "내년엔 대상이 목표!!!!",
                 likes: 18,
                 reply: {
-                    name: "30521 ???",
+                    name: "30521 최지우",
                     date: "2026-03-14",
-                    text: "졸업은 안 하게?",
+                    text: "너 졸업은 안 해...?",
                     likes: 7
                 }
             },
@@ -169,7 +223,7 @@ window.STUDENT_POSTS = [
                 reply: {
                     name: "30507 김주은",
                     date: "2026-03-14",
-                    text: "비리가 분명함",
+                    text: "인정",
                     likes: 7
                 }
             }

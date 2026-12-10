@@ -30,7 +30,9 @@
                 <div class="top-links">
                     <a href="index.html">HOME</a>
                     <span>|</span>
-                    <a href="news.html">학교소식</a>
+                    <a href="graduation.html">졸업식 안내</a>
+                    <span>|</span>
+                    <a href="board.html">열린광장</a>                
                 </div>
             </div>
         </div>
@@ -70,7 +72,7 @@
 
                 <div class="club-info">
                     <h3>방송부</h3>
-                    <p class="club-leader">부장 : 홍길동</p>
+                    <p class="club-leader">부장 : 유하람 차장 : 카르멘</p>
                     <p class="club-description">
                         교내 방송과 각종 학교 행사 진행을
                         담당하는 동아리입니다.
@@ -86,9 +88,9 @@
 
                 <div class="club-info">
                     <h3>밴드부</h3>
-                    <p class="club-leader">부장 : 김다현</p>
+                    <p class="club-leader">부장 : 김다현 차장 : 정이안</p>
                     <p class="club-description">
-                        락스타 지망생들 모두 모여라!!
+                        락스타 지망생들 모두 모여라!!<br>
                         숭이고 최고의 밴드부원을 모집합니다!
                     </p>
                 </div>
@@ -96,16 +98,16 @@
 
             <!-- 세 번째 동아리 -->
             <article class="club-item">
-                <img src="image/club3.jpg"
+                <img src="image/club3.png"
                      alt="추리 동아리 소개 사진"
                      class="club-photo">
 
                 <div class="club-info">
                     <h3>추리 동아리</h3>
-                    <p class="club-leader">부장 : 노유나</p>
+                    <p class="club-leader">부장 : 노유나 차장 : 김나연</p>
                     <p class="club-description">
-                        진실은 언제나 하나! 
-                        뛰어난 추리력과 놀라운 적중률을 자랑하는 숭이고 최고의 추리 동아리.
+                        진실은 언제나 하나! <br>
+                        뛰어난 추리력과 놀라운 적중률을 자랑하는 숭이고 유일무이 추리 동아리.
                     </p>
                 </div>
             </article>
@@ -118,7 +120,7 @@
 
                 <div class="club-info">
                     <h3>마법 동아리</h3>
-                    <p class="club-leader">부장 : ???</p>
+                    <p class="club-leader">부장 : 최지우 차장 : 김주은</p>
                     <p class="club-description">
                         마법은 반드시 존재한다!
                     </p>
@@ -137,6 +139,75 @@
         <p>SOONG HIGH SCHOOL</p>
         <p>비공식 팬 제작 생일 이벤트 사이트입니다.</p>
     </footer>
+
+
+<script>
+document.querySelectorAll('.club-item').forEach(club => {
+    const title = club.querySelector('h3');
+    if (!title) return;
+
+    const button = document.createElement('button');
+    button.className = 'club-apply-btn';
+    button.textContent = '입부 신청하기';
+
+    club.appendChild(button);
+
+    button.addEventListener('click', () => {
+        const clubName = title.textContent.trim();
+        const success = clubName === '추리 동아리';
+
+        showClubBanner(
+            success
+                ? '🎉 추리 동아리 가입이 완료되었습니다!'
+                : '❌ 입부 신청이 거절되었습니다.',
+            success
+        );
+    });
+});
+
+
+
+function showClubBanner(message, success) {
+    let banner = document.getElementById('club-banner');
+
+    if (!banner) {
+        banner = document.createElement('div');
+        banner.id = 'club-banner';
+        document.body.appendChild(banner);
+    }
+
+    banner.className = success ? 'success' : 'reject';
+
+    banner.innerHTML = `
+        <div class="club-popup-simple">
+            <div class="club-popup-symbol">
+                ${success ? '✓' : '✕'}
+            </div>
+
+            <h3>${success
+                ? '가입이 완료되었습니다.'
+                : '입부 신청이 거절되었숭니다.'}
+            </h3>
+
+            <p>${success
+                ? '추리 동아리 가입이 성공적으로 완료되었습니다.'
+                : '추리 동아리 가입 안 하숭?'}
+            </p>
+
+            <button type="button" class="club-popup-close">
+                닫기
+            </button>
+        </div>
+    `;
+
+    banner.querySelector('.club-popup-close').onclick = () => {
+        banner.className = '';
+    };
+}
+
+
+</script>
+
 
 </body>
 </html>

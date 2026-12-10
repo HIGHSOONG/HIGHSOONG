@@ -31,10 +31,10 @@
         <div class="header-right">
             <div class="top-links">
                 <a href="index.html">HOME</a>
-                <span>|</span>
-                <a href="#notice">공지사항</a>
-                <span>|</span>
-                <a href="#graduation">졸업식 안내</a>
+                    <span>|</span>
+                    <a href="graduation.html">졸업식 안내</a>
+                    <span>|</span>
+                    <a href="board.html">열린광장</a>
             </div>
 
             <form class="search-box" role="search">
@@ -53,20 +53,57 @@
     <div class="nav-inner">
         <a href="intro.html">학교소개</a>
         <a href="news.html">학교소식</a>
-        <a href="board.html">학생생활</a>
+        <a href="student.html">학생생활</a>
         <a href="graduation.html">졸업식 안내</a>
         <a href="board.html">열린광장</a>
     </div>
 </nav>
 
     
-    <main>
-        <section class="banner">
-            <h2>제 19회 졸업식</h2>
-            <p>스무 번째 봄을 축하합니다.</p>
-        </section>
+   
+<main>
+    <!-- 메인 포스터 슬라이드 -->
+    <section class="home-slider" aria-label="하이숭쿨 졸업 대작전 포스터">
 
-    </main>
+        <div class="home-slider-track">
+
+            <!-- 첫 번째: GIF 메인 포스터 -->
+            <div class="home-slide active">
+                <img src="image/main-poster.gif"
+                     alt="하이숭쿨 졸업 대작전 메인 포스터">
+            </div>
+
+            <!-- 두 번째: 특전 안내 포스터 -->
+            <div class="home-slide">
+                <img src="image/benefits-poster.jpg"
+                     alt="하이숭쿨 졸업 대작전 행사 및 특전 안내">
+            </div>
+
+        </div>
+
+        <!-- 이전 / 다음 버튼 -->
+        <button class="home-slide-prev"
+                type="button"
+                aria-label="이전 포스터">❮</button>
+
+        <button class="home-slide-next"
+                type="button"
+                aria-label="다음 포스터">❯</button>
+
+        <!-- 페이지 표시 -->
+        <div class="home-slide-dots">
+            <button class="home-slide-dot active"
+                    type="button"
+                    aria-label="첫 번째 포스터"></button>
+
+            <button class="home-slide-dot"
+                    type="button"
+                    aria-label="두 번째 포스터"></button>
+        </div>
+
+    </section>
+</main>
+
 
     <footer>
         <p>SOONG HIGH SCHOOL</p>
@@ -74,5 +111,211 @@
     </footer>
 
     <script src="script.js"></script>
+
+    
+<!-- 홈 화면 공지 팝업 -->
+<div id="home-popup" class="home-popup">
+    <div class="home-popup-content">
+        <img src="image/popup.jpg" alt="숭이고등학교 공지사항">
+
+        <div class="home-popup-buttons">
+            <button type="button" id="hide-today">
+                오늘 하루 보지 않기
+            </button>
+            <button type="button" id="close-popup">
+                닫기
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- 학교 홈페이지 공지 팝업 -->
+<div class="school-popups" id="school-popups">
+
+    <!-- 첫 번째 팝업 -->
+    <div class="school-popup" data-popup="notice1">
+        <div class="school-popup-header">
+            <span>차원이 다른 과즙 칠성사이다 RICH!</span>
+            <button class="popup-x" type="button">×</button>
+        </div>
+
+        <div class="school-popup-body">
+            <img src="image/Chilsung.jpg" alt="공지사항 1" class="school-popup-image">
+        </div>
+
+        <button class="popup-hide-today" type="button">
+            1일 동안 열지 않음 ⊗
+        </button>
+    </div>
+
+    <!-- 두 번째 팝업 -->
+    <div class="school-popup" data-popup="notice2">
+        <div class="school-popup-header">
+            <span>하츠투하츠와 함께하는 마약 예방 캠페인</span>
+            <button class="popup-x" type="button">×</button>
+        </div>
+
+        <div class="school-popup-body">
+            <img src="image/drug.png" alt="공지사항 2" class="school-popup-image">
+        </div>
+
+        <button class="popup-hide-today" type="button">
+            1일 동안 열지 않음 ⊗
+        </button>
+    </div>
+
+</div>
+
+<script>
+(function () {
+    const today = new Date().toLocaleDateString('en-CA');
+
+    document.querySelectorAll('.school-popup').forEach(popup => {
+        const id = popup.dataset.popup;
+        const key = 'schoolPopup_' + id;
+
+        // 오늘 숨긴 팝업은 표시하지 않음
+        if (localStorage.getItem(key) === today) {
+            popup.style.display = 'none';
+        }
+
+        // X 버튼: 이번에만 닫기
+        popup.querySelector('.popup-x').addEventListener('click', () => {
+            popup.style.display = 'none';
+        });
+
+        // 하루 동안 열지 않기
+        popup.querySelector('.popup-hide-today').addEventListener('click', () => {
+            localStorage.setItem(key, today);
+            popup.style.display = 'none';
+        });
+    });
+})();
+</script>
+
+
+<script>
+document.querySelectorAll('.school-popup').forEach(popup => {
+    const header = popup.querySelector('.school-popup-header');
+    if (!header) return;
+
+    let startX = 0;
+    let startY = 0;
+    let initialLeft = 0;
+    let initialTop = 0;
+    let dragging = false;
+
+    header.addEventListener('pointerdown', e => {
+        // X 닫기 버튼을 눌렀을 때는 이동하지 않음
+        if (e.target.closest('button')) return;
+        if (e.button !== 0) return;
+
+        dragging = true;
+
+        const rect = popup.getBoundingClientRect();
+
+        startX = e.clientX;
+        startY = e.clientY;
+        initialLeft = rect.left;
+        initialTop = rect.top;
+
+        // 기존 CSS 위치를 실제 픽셀 위치로 고정
+        popup.style.left = initialLeft + 'px';
+        popup.style.top = initialTop + 'px';
+
+        header.setPointerCapture(e.pointerId);
+    });
+
+    header.addEventListener('pointermove', e => {
+        if (!dragging) return;
+
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+
+        popup.style.left = (initialLeft + dx) + 'px';
+        popup.style.top = (initialTop + dy) + 'px';
+    });
+
+    function stopDragging() {
+        dragging = false;
+    }
+
+    header.addEventListener('pointerup', stopDragging);
+    header.addEventListener('pointercancel', stopDragging);
+});
+</script>
+
+
+<script>
+(function () {
+    const slider = document.querySelector('.home-slider');
+    if (!slider) return;
+
+    const slides = slider.querySelectorAll('.home-slide');
+    const dots = slider.querySelectorAll('.home-slide-dot');
+    const prev = slider.querySelector('.home-slide-prev');
+    const next = slider.querySelector('.home-slide-next');
+
+    let currentSlide = 0;
+    let slideTimer = null;
+
+    // 슬라이드별 표시 시간 (밀리초)
+    const slideDurations = [
+        7000,  // GIF 포스터: 7초
+        12000  // 특전 안내: 12초
+    ];
+
+    function showSlide(index) {
+        currentSlide = (index + slides.length) % slides.length;
+
+        slides.forEach((slide, i) => {
+            slide.classList.toggle('active', i === currentSlide);
+        });
+
+        dots.forEach((dot, i) => {
+            dot.classList.toggle('active', i === currentSlide);
+        });
+
+        // 첫 번째 화면으로 돌아올 때 GIF 처음부터 재생
+        if (currentSlide === 0) {
+            const gif = slides[0].querySelector('img');
+            const originalSrc = gif.getAttribute('src');
+
+            gif.setAttribute('src', '');
+            gif.setAttribute('src', originalSrc);
+        }
+
+        // 기존 타이머 초기화 후 새 타이머 시작
+        clearTimeout(slideTimer);
+
+        slideTimer = setTimeout(() => {
+            showSlide(currentSlide + 1);
+        }, slideDurations[currentSlide]);
+    }
+
+    // 이전 버튼
+    prev.addEventListener('click', () => {
+        showSlide(currentSlide - 1);
+    });
+
+    // 다음 버튼
+    next.addEventListener('click', () => {
+        showSlide(currentSlide + 1);
+    });
+
+    // 하단 점 클릭
+    dots.forEach((dot, index) => {
+        dot.addEventListener('click', () => {
+            showSlide(index);
+        });
+    });
+
+    // 자동 재생 시작
+    showSlide(0);
+})();
+</script>
+
+
+
 </body>
 </html>

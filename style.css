@@ -1218,3 +1218,657 @@ footer p {
 .guestbook-guidelines p {
     margin: 0;
 }
+
+
+/* 댓글 사진 */
+.student-comment-photos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.student-comment-photos img {
+    width: 180px;
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+
+/* 동아리 입부 신청 버튼 */
+.club-apply-btn {
+    margin-left: auto;
+    padding: 12px 20px;
+    background: #243B60;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.club-apply-btn:hover {
+    background: #395783;
+}
+
+/* 신청 결과 배너 */
+
+/* 중앙 설치 프로그램 스타일 팝업 */
+
+/* 입부 신청 결과 팝업 */
+#club-banner {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px;
+    max-width: 90vw;
+    padding: 45px 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 45px rgba(0,0,0,0.22);
+    z-index: 9999;
+    text-align: center;
+    color: #222;
+}
+
+#club-banner.success,
+#club-banner.reject {
+    display: block;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.club-popup-simple {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+.club-popup-symbol {
+    font-size: 90px;
+    line-height: 1;
+    font-weight: 300;
+    color: #28c840;
+}
+
+#club-banner.reject .club-popup-symbol {
+    color: #bb665d;
+}
+
+.club-popup-simple h3 {
+    margin: 8px 0 0;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.club-popup-simple p {
+    margin: 0;
+    font-size: 16px;
+    color: #777;
+}
+
+.club-popup-close {
+    margin-top: 15px;
+    padding: 11px 45px;
+    background: #243B60;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.club-popup-close:hover {
+    background: #395783;
+}
+
+
+
+/* 홈 화면 공지 팝업 */
+.home-popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.35);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.home-popup-content {
+    width: 420px;
+    max-width: 100%;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+}
+
+.home-popup-content img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.home-popup-buttons {
+    display: flex;
+    border-top: 1px solid #ddd;
+}
+
+.home-popup-buttons button {
+    flex: 1;
+    padding: 15px 8px;
+    background: white;
+    color: #333;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.home-popup-buttons button + button {
+    border-left: 1px solid #ddd;
+}
+
+.home-popup-buttons button:hover {
+    background: #f1f3f7;
+}
+
+@media (max-width: 600px) {
+    .home-popup-content {
+        width: 340px;
+    }
+}
+
+
+/* 학교 홈페이지 팝업 */
+.school-popups {
+    position: relative;
+    z-index: 9999;
+}
+
+.school-popup {
+    position: fixed;
+    top: 125px;
+    left: 90px;
+    width: 420px;
+    max-width: calc(100vw - 40px);
+    background: white;
+    border: 1px solid #ccc;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.25);
+    overflow: hidden;
+}
+
+/* 두 번째 팝업을 살짝 겹치게 */
+.school-popup:nth-child(2) {
+    top: 165px;
+    left: 380px;
+}
+
+/* 팝업 상단 */
+.school-popup-header {
+    height: 44px;
+    padding: 0 12px;
+    background: #243B60;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.popup-x {
+    background: white;
+    color: #333;
+    border: none;
+    border-radius: 3px;
+    font-size: 20px;
+    width: 26px;
+    height: 26px;
+    cursor: pointer;
+}
+
+/* 공지 이미지 */
+.school-popup img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* 하단 하루 동안 열지 않기 */
+.popup-hide-today {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background: #666;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.popup-hide-today:hover {
+    background: #444;
+}
+
+/* 모바일 */
+@media (max-width: 600px) {
+    .school-popup {
+        top: 80px;
+        left: 15px;
+        width: calc(100vw - 55px);
+    }
+
+    .school-popup:nth-child(2) {
+        top: 115px;
+        left: 35px;
+    }
+}
+
+
+/* 팝업 제목 표시줄 드래그 */
+.school-popup-header {
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+}
+
+.school-popup-header:active {
+    cursor: grabbing;
+}
+
+/* 팝업 이동 중 이미지 선택 방지 */
+.school-popup {
+    user-select: none;
+}
+
+
+/* =====================================
+   숭이고등학교 메인 포스터 슬라이드
+===================================== */
+
+.home-slider {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto 20px;
+    padding: 24px 65px 55px;
+    background: #e9eef5;
+    border: 1px solid #cbd6e5;
+    overflow: hidden;
+}
+
+/* 기존 section 공통 스타일 덮어쓰기 */
+main > .home-slider {
+    padding: 24px 65px 55px;
+    background: #e9eef5;
+    border: 1px solid #cbd6e5;
+}
+
+/* 슬라이드 영역 */
+.home-slider-track {
+    position: relative;
+    width: 100%;
+    height: min(1050px, 105vw);
+    min-height: 350px;
+}
+
+/* 개별 슬라이드 */
+.home-slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s ease;
+}
+
+.home-slide.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* 포스터 원본 비율 유지 */
+.home-slide img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    box-shadow: 0 5px 22px rgba(0, 0, 0, 0.13);
+}
+
+/* 좌우 이동 버튼 */
+.home-slide-prev,
+.home-slide-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 43px;
+    height: 55px;
+    border: none;
+    background: rgba(36, 59, 96, 0.75);
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.home-slide-prev {
+    left: 12px;
+}
+
+.home-slide-next {
+    right: 12px;
+}
+
+.home-slide-prev:hover,
+.home-slide-next:hover {
+    background: #243b60;
+}
+
+/* 하단 페이지 표시 */
+.home-slide-dots {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 2;
+}
+
+.home-slide-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: none;
+    background: #b8c3d1;
+    cursor: pointer;
+    padding: 0;
+}
+
+.home-slide-dot.active {
+    background: #243b60;
+}
+
+/* 모바일 대응 */
+@media (max-width: 650px) {
+
+    main > .home-slider {
+        padding: 15px 30px 45px;
+    }
+
+    .home-slider-track {
+        height: 120vw;
+        min-height: 0;
+    }
+
+    .home-slide-prev,
+    .home-slide-next {
+        width: 28px;
+        height: 42px;
+        font-size: 17px;
+    }
+
+    .home-slide-prev {
+        left: 2px;
+    }
+
+    .home-slide-next {
+        right: 2px;
+    }
+
+    .home-slide-dots {
+        bottom: 14px;
+    }
+}
+
+
+/* =========================================
+   메인 포스터 슬라이드 디자인 개선
+========================================= */
+
+/* 바깥 박스 완전히 제거 */
+main > .home-slider {
+    position: relative;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 45px 35px;
+
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    overflow: hidden;
+}
+
+/* 포스터 영역 */
+.home-slider-track {
+    position: relative;
+    width: 100%;
+    height: min(1050px, 105vw);
+    min-height: 350px;
+}
+
+/* 포스터 */
+.home-slide img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+
+    box-shadow: none;
+    border: none;
+}
+
+/* 화살표 버튼 - 배경 제거 */
+.home-slide-prev,
+.home-slide-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 35px;
+    height: 50px;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+
+    color: #243B60;
+    font-size: 30px;
+    font-weight: 300;
+
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+/* 마우스를 올리면 화살표 표시 */
+.home-slider:hover .home-slide-prev,
+.home-slider:hover .home-slide-next {
+    opacity: 0.65;
+}
+
+.home-slide-prev:hover,
+.home-slide-next:hover {
+    background: transparent;
+    opacity: 1 !important;
+}
+
+.home-slide-prev {
+    left: 0;
+}
+
+.home-slide-next {
+    right: 0;
+}
+
+/* 페이지 표시 */
+.home-slide-dots {
+    bottom: 5px;
+    gap: 9px;
+}
+
+.home-slide-dot {
+    width: 7px;
+    height: 7px;
+    background: #c7cbd1;
+}
+
+.home-slide-dot.active {
+    background: #243B60;
+}
+
+/* 모바일 */
+@media (max-width: 650px) {
+    main > .home-slider {
+        padding: 0 18px 30px;
+    }
+
+    .home-slider-track {
+        height: 120vw;
+        min-height: 0;
+    }
+
+    .home-slide-prev,
+    .home-slide-next {
+        width: 20px;
+        font-size: 23px;
+        opacity: 0.65;
+    }
+
+    .home-slide-prev {
+        left: -3px;
+    }
+
+    .home-slide-next {
+        right: -3px;
+    }
+}
+
+
+/* 졸업식 공지사항 이미지 */
+.graduation-notice-content {
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.graduation-notice-image {
+    display: block;
+    width: 100%;
+    max-width: 900px;
+    height: auto;
+    margin: 0 auto;
+    border: none;
+}
+
+@media (max-width: 650px) {
+    .graduation-notice-content {
+        padding: 15px 0;
+    }
+}
+
+.school-popup-body {
+    padding: 0;
+}
+
+.school-popup-image {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+
+
+/* 팝업 디자인 리뉴얼 */
+
+.school-popup {
+    background: #fff;
+    border: none;
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
+}
+
+/* 상단 제목 */
+.school-popup-header {
+    background: #fff;
+    color: #243B60;
+    padding: 12px 15px;
+    min-height: 44px;
+    border-bottom: 1px solid #edf0f4;
+    cursor: move;
+}
+
+.school-popup-header span {
+    color: #243B60;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* 닫기 버튼 */
+.school-popup .popup-x {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    color: #777;
+    font-size: 22px;
+    font-weight: 400;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+}
+
+.school-popup .popup-x:hover {
+    background: transparent;
+    color: #222;
+}
+
+/* 이미지 */
+.school-popup-body {
+    padding: 0;
+    background: #fff;
+}
+
+.school-popup-body img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* 하단 */
+.school-popup-footer {
+    background: #fff;
+    border-top: 1px solid #edf0f4;
+    padding: 10px 14px;
+    text-align: right;
+}
+
+.school-popup .popup-hide-today {
+    background: transparent;
+    border: none;
+    color: #888;
+    font-size: 12px;
+    font-weight: 400;
+    cursor: pointer;
+    padding: 0;
+}
+
+.school-popup .popup-hide-today:hover {
+    color: #243B60;
+}

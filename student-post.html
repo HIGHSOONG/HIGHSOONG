@@ -19,8 +19,13 @@
                 </div>
             </a>
             <div class="header-right">
-                <div class="top-links"><a href="index.html">HOME</a><span>|</span><a
-                        href="news.html">학교소식</a><span>|</span><a href="graduation.html">졸업식 안내</a></div>
+                <div class="top-links"
+                    ><a href="index.html">HOME</a>
+                    <span>|</span>
+                    <a href="graduation.html">졸업식 안내</a>
+                    <span>|</span>
+                    <a href="board.html">열린광장</a>
+                </div>
             </div>
         </div>
     </header>
@@ -42,8 +47,31 @@
         <p>비공식 팬 제작 생일 이벤트 사이트입니다.</p>
     </footer>
     <script src="student-posts.js"></script>
-    <script>const id = new URLSearchParams(location.search).get('id'); const post = STUDENT_POSTS.find(p => p.id === id); const article = document.getElementById('student-article'), comments = document.getElementById('student-comments'); function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e } function comment(c, reply = false) { const wrap = el('div', reply ? 'student-reply' : 'student-comment'); const head = el('div', 'student-comment-head'); head.append(el('strong', '', c.name), el('time', '', c.date)); wrap.append(head, el('p', '', c.text), el('div', 'student-comment-actions', '♡ 좋아요 ' + c.likes)); if (c.reply) wrap.append(comment(c.reply, true)); return wrap } if (!post) { article.append(el('h3', 'student-article-title', '게시물을 찾을 수 없습니다.')) } else {
-            document.title = post.title + ' | 숭이고등학교'; article.append(el('h3', 'student-article-title', post.title)); const meta = el('div', 'student-article-meta'); meta.append(el('span', '', '작성자 ' + post.author), el('span', '', '등록일 ' + post.date)); article.append(meta); const body = el('div', 'student-article-body');
+    <script>const id = new URLSearchParams(location.search).get('id'); const post = STUDENT_POSTS.find(p => p.id === id); const article = document.getElementById('student-article'), comments = document.getElementById('student-comments'); function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e } function comment(c, reply = false) {
+            const wrap = el('div', reply ? 'student-reply' : 'student-comment'); const head = el('div', 'student-comment-head'); head.append(el('strong', '', c.name), el('time', '', c.date)); wrap.append(head, el('p', '', c.text), el('div', 'student-comment-actions', '♡ 좋아요 ' + c.likes));
+            if (c.images && c.images.length > 0) {
+                const photoBox = el('div', 'student-comment-photos');
+
+                c.images.forEach(src => {
+                    const img = el('img');
+                    img.src = src;
+                    img.alt = '댓글 사진';
+                    photoBox.append(img);
+                });
+
+                wrap.insertBefore(
+                    photoBox,
+                    wrap.querySelector('.student-comment-actions')
+                );
+            }
+
+            if (c.reply) wrap.append(comment(c.reply, true));
+            return wrap;
+        }
+        if (!post) { article.append(el('h3', 'student-article-title', '게시물을 찾을 수 없습니다.')) } else {
+            document.title = post.title + ' | 숭이고등학교'; article.append(el('h3', 'student-article-title', post.title)); const meta = el('div', 'student-article-meta'); meta.append(el('span', '', '작성자 ' + post.author), el('span', '', '등록일 ' + post.date)); article.append(meta);
+            const body = el('div', 'student-article-body');
+
             const slider = el('div', 'student-slider');
             const photo = el('img', 'student-slide-image');
             const controls = el('div', 'student-slide-controls');
