@@ -1872,3 +1872,7 @@ main > .home-slider {
 .school-popup .popup-hide-today:hover {
     color: #243B60;
 }
+
+.serchbox {
+    display: none !important;
+}
