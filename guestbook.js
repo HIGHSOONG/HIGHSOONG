@@ -7,7 +7,6 @@ import {
     addDoc,
     query,
     orderBy,
-    limit,
     onSnapshot,
     serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-firestore.js";
@@ -68,21 +67,39 @@ form.addEventListener("submit", async (event) => {
 
 const messagesQuery = query(
     messagesRef,
-    orderBy("createdAt", "desc"),
-    limit(50)
+    orderBy("createdAt", "desc")
 );
 
-onSnapshot(messagesQuery, (snapshot) => {
-    list.replaceChildren();
+const pagination = document.getElementById("guestbook-pagination");
 
-    if (snapshot.empty) {
+const itemsPerPage = 10;
+let currentPage = 1;
+let allMessages = [];
+
+function renderMessages() {
+    list.replaceChildren();
+    pagination.replaceChildren();
+
+    if (allMessages.length === 0) {
         list.textContent = "아직 작성된 방명록이 없습니다.";
         return;
     }
 
-    snapshot.forEach((documentSnapshot) => {
-        const data = documentSnapshot.data();
+    const totalPages = Math.ceil(
+        allMessages.length / itemsPerPage
+    );
 
+    currentPage = Math.max(
+        1,
+        Math.min(currentPage, totalPages)
+    );
+
+    const start = (currentPage - 1) * itemsPerPage;
+    const end = start + itemsPerPage;
+
+    const pageMessages = allMessages.slice(start, end);
+
+    pageMessages.forEach((data) => {
         const entry = document.createElement("div");
         entry.className = "guestbook-entry";
 
@@ -95,7 +112,58 @@ onSnapshot(messagesQuery, (snapshot) => {
         entry.append(name, message);
         list.appendChild(entry);
     });
+
+    renderPagination(totalPages);
+}
+
+function renderPagination(totalPages) {
+    if (totalPages <= 1) return;
+
+    function createButton(label, page, disabled = false) {
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.textContent = label;
+        button.disabled = disabled;
+
+        if (page === currentPage && typeof label === "number") {
+            button.classList.add("active");
+            button.setAttribute("aria-current", "page");
+        }
+
+        button.addEventListener("click", () => {
+            currentPage = page;
+            renderMessages();
+
+            document.querySelector(".guestbook-list-title")
+                .scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+        });
+
+        pagination.appendChild(button);
+    }
+
+    createButton("«", 1, currentPage === 1);
+    createButton("‹", currentPage - 1, currentPage === 1);
+
+    const startPage = Math.floor((currentPage - 1) / 5) * 5 + 1;
+    const endPage = Math.min(startPage + 4, totalPages);
+
+    for (let i = startPage; i <= endPage; i++) {
+        createButton(i, i);
+    }
+
+    createButton("›", currentPage + 1, currentPage === totalPages);
+    createButton("»", totalPages, currentPage === totalPages);
+}
+
+onSnapshot(messagesQuery, (snapshot) => {
+    allMessages = snapshot.docs.map((doc) => doc.data());
+    renderMessages();
 }, (error) => {
     console.error(error);
+    pagination.replaceChildren();
     list.textContent = "방명록을 불러올 수 없습니다. Firebase 권한을 확인해 주세요.";
 });

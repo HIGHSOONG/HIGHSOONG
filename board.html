@@ -1,5 +1,4 @@
-﻿
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ko">
 
 <head>
@@ -17,9 +16,7 @@
 
             <div class="school-logo">
                 <a href="index.html">
-                    <img src="image/logo.png"
-                         alt="숭이고등학교 로고"
-                         class="school-logo-img">
+                    <img src="image/logo.png" alt="숭이고등학교 로고" class="school-logo-img">
                 </a>
 
                 <div class="school-name">
@@ -78,21 +75,10 @@
         <form id="guestbook-form" class="guestbook-form">
 
             <label for="nickname">닉네임</label>
-            <input
-                type="text"
-                id="nickname"
-                maxlength="20"
-                placeholder="닉네임을 입력해 주세요"
-                required
-            >
+            <input type="text" id="nickname" maxlength="20" placeholder="닉네임을 입력해 주세요" required>
 
             <label for="message">축하 메시지</label>
-            <textarea
-                id="message"
-                maxlength="300"
-                placeholder="에이나에게 전하고 싶은 말을 남겨 주세요!"
-                required
-            ></textarea>
+            <textarea id="message" maxlength="300" placeholder="에이나에게 전하고 싶은 말을 남겨 주세요!" required></textarea>
 
             <button type="submit">방명록 작성하기</button>
         </form>
@@ -104,6 +90,9 @@
             <p>방명록을 불러오는 중입니다.</p>
         </div>
 
+        <!-- 방명록 페이지 번호 -->
+        <div id="guestbook-pagination" class="guestbook-pagination">
+        </div>
     </main>
 
     <footer>
@@ -115,4 +104,5 @@
     <script type="module" src="guestbook.js"></script>
 
 </body>
+
 </html>
